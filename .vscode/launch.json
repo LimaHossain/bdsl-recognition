@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "1. Manifest (asks for dataset folder)", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["manifest", "--root", "${input:datasetRoot}", "--out", "work/manifest.csv"] },
+    { "name": "2. Check one video", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["check", "--video", "${input:oneVideo}", "--out", "work/check"] },
+    { "name": "3. Extract quick subset", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["extract", "--manifest", "work/manifest.csv", "--out", "work/landmarks", "--limit-per-class", "30", "--stride", "2", "--workers", "2"] },
+    { "name": "3. Extract everything (resumable)", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["extract", "--manifest", "work/manifest.csv", "--out", "work/landmarks", "--stride", "2", "--workers", "2"] },
+    { "name": "4. Build cache", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["cache", "--manifest", "work/manifest.csv", "--landmarks", "work/landmarks", "--out", "work/cache_body.npz"] },
+    { "name": "5. Train: first look (1 fold)", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["run", "--cache", "work/cache_body.npz", "--out", "work/results/main", "--models", "svm", "lstm", "transformer", "--folds", "1"] },
+    { "name": "5. Train: full 6-fold", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["run", "--cache", "work/cache_body.npz", "--out", "work/results/main", "--models", "svm", "lstm", "transformer", "--folds", "6"] },
+    { "name": "6. Report", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["report", "--cache", "work/cache_body.npz", "--results", "work/results/main", "--out", "work/report"] },
+    { "name": "7. Analyze", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["analyze", "--cache", "work/cache_body.npz", "--results", "work/results/main", "--out", "work/analysis"] },
+    { "name": "9. Speed benchmark (webcam)", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["bench", "--ckpt", "${input:checkpoint}", "--source", "0"] },
+    { "name": "10. Live demo (webcam)", "type": "debugpy", "request": "launch", "module": "bdsl", "cwd": "${workspaceFolder}",
+      "args": ["demo", "--ckpt", "${input:checkpoint}", "--labels", "labels.csv", "--save", "backup_demo.mp4"] }
+  ],
+  "inputs": [
+    { "id": "datasetRoot", "type": "promptString", "description": "Folder of the downloaded BdSLW60 videos" },
+    { "id": "oneVideo", "type": "promptString", "description": "Path to ONE video file" },
+    { "id": "checkpoint", "type": "promptString", "description": "Path to a model.pt", "default": "work/results/main/transformer_f0_s0/model.pt" }
+  ]
+}

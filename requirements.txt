@@ -1,0 +1,11 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+tqdm
+torch>=2.2
+opencv-python
+mediapipe>=0.10.14
+pillow
+onnx
+onnxruntime

@@ -1,0 +1,20 @@
+{
+ "frames": 581,
+ "seconds": 19.402050799981225,
+ "mediapipe_ms_median": 25.560000038240105,
+ "mediapipe_ms_p95": 37.157899991143495,
+ "per_frame_ms_median": 25.647600006777793,
+ "per_frame_ms_p95": 37.22679999191314,
+ "share_of_frames_over_budget": 0.10843373493975904,
+ "sustained_fps": 38.990002952936486,
+ "classify_ms_median": 1.6605000128038228,
+ "classify_ms_p95": 6.29061498621013,
+ "end_gap_frames": 8,
+ "cam_fps": 30.0,
+ "delay_after_sign_ms": 293.9747666862483,
+ "system": {
+  "machine": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cores": 12
+ }
+}
