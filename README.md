@@ -76,6 +76,3 @@ bdsl/bench.py        FPS / delay measurement           bdsl/export.py      ONNX 
 
 ## 7. Limits
 Trained on a signer-balanced subset; isolated words only; one camera set-up; similar-looking signs are confused; fast signing without lowering the hands is not split.
-
-## 8. Use of AI tools
-Parts of the code were written with the help of an AI assistant (Claude). I ran, tested and can explain each step.
